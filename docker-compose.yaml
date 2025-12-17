@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:15
+    container_name: atomic_cafe_db
+    environment:
+      POSTGRES_USER: user_cafe
+      POSTGRES_PASSWORD: how_to_find_true_love_and_happiness
+      POSTGRES_DB: atomic_cafe_db
+    ports:
+      - 5432:5432
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
