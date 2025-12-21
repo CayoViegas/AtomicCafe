@@ -1,8 +1,8 @@
-"""Initial migration
+"""Resync tables
 
-Revision ID: ad3379055378
+Revision ID: 86577320f39f
 Revises: 
-Create Date: 2025-12-16 21:22:20.500321
+Create Date: 2025-12-21 17:21:44.427716
 
 """
 from alembic import op
@@ -10,7 +10,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision = 'ad3379055378'
+revision = '86577320f39f'
 down_revision = None
 branch_labels = None
 depends_on = None
