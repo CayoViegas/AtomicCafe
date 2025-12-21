@@ -30,9 +30,12 @@ def seed_db(app, db):
         i1 = Ingrediente(id=1, nome="Espresso", tipo="base")
         i2 = Ingrediente(id=2, nome="Leite", tipo="base")
         i3 = Ingrediente(id=3, nome="Chocolate", tipo="base")
-        i4 = Ingrediente(id=9, nome="Canela", tipo="adicional")
 
-        db.session.add_all([i1, i2, i3, i4])
+        i_add1 = Ingrediente(id=7, nome="Calda de Chocolate", tipo="adicional")
+        i_add2 = Ingrediente(id=8, nome="Chantilly", tipo="adicional")
+        i_add3 = Ingrediente(id=9, nome="Canela", tipo="adicional")
+
+        db.session.add_all([i1, i2, i3, i_add1, i_add2, i_add3])
 
         mocha = Receita(nome="Mocha")
         mocha.ingredientes.append(i1)

@@ -47,3 +47,13 @@ def test_deve_rejeitar_pedido_sem_ingredientes(client, seed_db):
     })
     
     assert response.status_code == 400
+
+def test_deve_formatar_gramatica_correta_com_tres_adicionais(client, seed_db):
+    response = client.post('/pedido/validar', json={
+        "ingredientes": [1, 2, 3, 7, 8, 9]
+    })
+
+    data = response.get_json()
+
+    assert response.status_code == 200
+    assert data["produto"] == "Mocha com Calda de Chocolate, Chantilly e Canela"
