@@ -56,11 +56,18 @@ def validar_pedido():
         is_classico = False
 
     if adicionais_selecionados:
-        nomes_adicionais = [adj.nome for adj in adicionais_selecionados]
-        str_adicionais = " com " + " e ".join(nomes_adicionais)
-        nome_final = f"{nome_base}{str_adicionais}"
+        nomes = [adj.nome for adj in adicionais_selecionados]
+
+        if len(nomes) == 1:
+            juncao = nomes[0]
+        else:
+            primeira_parte = ", ".join(nomes[:-1])
+            ultima_parte = nomes[-1]
+            juncao = f"{primeira_parte} e {ultima_parte}"
+
+        nome_final = f"{nome_base} com {juncao}"
     else:
-        nome_final = f"{nome_base}"
+        nome_final = nome_base
 
     return jsonify({
         "produto": nome_final,
