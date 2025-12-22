@@ -1,0 +1,83 @@
+:root {
+    --pipboy-green: #1eff00;
+    --pipboy-dim: #0c6800;
+    --bg-color: #0a0f0a;
+    --alert-red: #ff3333;
+    --font-terminal: "Share Tech Mono", monospace;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--pipboy-green);
+    font-family: var(--font-terminal);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 2rem;
+    text-shadow: 0 0 5px var(--pipboy-dim);
+}
+
+#app {
+    max-width: 800px;
+    width: 100%;
+    border: 2px solid var(--pipboy-green);
+    padding: 20px;
+    box-shadow: 0 0 20px var(--pipboy-dim);
+}
+
+h1, h2, h3 {
+    text-transform: uppercase;
+    border-bottom: 1px dashed var(--pipboy-dim);
+    padding-bottom: 10px;
+}
+
+button {
+    background: transparent;
+    color: var(--pipboy-green);
+    border: 1px solid var(--pipboy-green);
+    padding: 10px 20px;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    margin-top: 20px;
+}
+
+button:hover {
+    background: var(--pipboy-green);
+    color: var(--bg-color);
+    box-shadow: 0 0 10px var(--pipboy-green);
+}
+
+button:disabled {
+    border-color: var(--pipboy-dim);
+    color: var(--pipboy-dim);
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.ingrediente-item {
+    display: flex;
+    align-items: center;
+    margin: 10px 0;
+    cursor: pointer;
+}
+
+.ingrediente-item input {
+    margin-right: 15px;
+    accent-color: var(--pipboy-green);
+    transform: scale(1.5);
+}
+
+.feedback-box {
+    margin-top: 20px;
+    padding: 15px;
+    border: 1px solid var(--pipboy-green);
+    background: rgba(30, 255, 0, 0.05);
+}
