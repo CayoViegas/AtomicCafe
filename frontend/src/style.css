@@ -76,8 +76,43 @@ button:disabled {
 }
 
 .feedback-box {
-    margin-top: 20px;
-    padding: 15px;
-    border: 1px solid var(--pipboy-green);
-    background: rgba(30, 255, 0, 0.05);
+    margin-top: 30px;
+    padding: 20px;
+    border: 2px dashed var(--pipboy-green);
+    background: #001100;
+    min-height: 100px;
+    font-size: 1.1rem;
+}
+
+.feedback-box.success {
+    border-style: solid;
+    border-color: #eaff00;
+    color: #eaff00;
+    animation: flicker 0.2s infinite alternate;
+}
+
+.feedback-box.error {
+    border-color: var(--alert-red);
+    color: var(--alert-red);
+}
+
+.result-header {
+    font-weight: bold;
+    margin-bottom: 10px;
+    border-bottom: 1px solid;
+}
+
+.result-name {
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    margin: 15px 0;
+}
+
+@keyframes flicker {
+    0% { opacity: 0.95; }
+    100% { opacity: 1; text-shadow: 0 0 8px currentColor; }
+}
+
+.error-text {
+    color: var(--alert-red);
 }

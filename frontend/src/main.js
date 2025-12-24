@@ -1,6 +1,7 @@
 import "./style.css"
 
 const app = document.querySelector("#app")
+const API_URL = "http://localhost:5000"
 
 app.innerHTML = `
     <div>
@@ -13,15 +14,13 @@ app.innerHTML = `
             <h3>Escolha seus componentes:</h3>
             <form id="cafe-form">
                 <div id="lista-ingredientes"></div>
-                <button type="submit">PROCESSAR MISTURA</button>
+                <button type="submit" id="btn-processar">PROCESSAR MISTURA</button>
             </form>
         </div>
 
         <div id="resultado" class="feedback-box" style="display: none;"></div>
     </div>
 `
-
-const API_URL = "http://localhost:5000"
 
 async function carregarIngredientes() {
     try {
@@ -69,6 +68,64 @@ function renderizarIngredientes(lista) {
     container.innerHTML = html
     loading.style.display = "none"
     menu.style.display = "block"
+
+    ativarFormulario()
+}
+
+function ativarFormulario() {
+    const form = document.querySelector("#cafe-form")
+    const resultadoBox = document.querySelector("#resultado")
+
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault()
+
+        const checked = document.querySelectorAll('input[name="ingrediente"]:checked')
+        const ids = Array.from(checked).map(el => parseInt(el.value))
+
+        resultadoBox.style.display = "block"
+        resultadoBox.innerHTML = "Processando... aguarde..."
+        resultadoBox.className = "feedback-box"
+
+        try {
+            const response = await fetch(`${API_URL}/pedido/validar`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ ingredientes: ids })
+            })
+
+            const data = await response.json()
+
+            if (response.ok) {
+                mostrarSucesso(data)
+            } else {
+                mostrarErro(data.erro || "Erro desconhecido")
+            }
+        } catch (error) {
+            mostrarErro("Falha na conexão com o mainframe.")
+        }
+    })
+}
+
+function mostrarSucesso(data) {
+    const resultadoBox = document.querySelector("#resultado")
+    
+    const icone = data.is_classico ? "RECEITA CLÁSSICA RECONHECIDA" : "MISTURA PERSONALIZADA"
+
+    resultadoBox.innerHTML = `
+        <div class="result-header">${icone}</div>
+        <div class="result-name">Item: ${data.produto}</div>
+        <div class="result-meta">
+            <small>Base: ${data.receita_base}</small>
+        </div>
+    `
+
+    resultadoBox.classList.add("success")
+}
+
+function mostrarErro(msg) {
+    const resultadoBox = document.querySelector("#resultado")
+    resultadoBox.innerHTML = `ERRO DE SÍNTESE: ${msg}`
+    resultadoBox.classList.add("error")
 }
 
 carregarIngredientes()
