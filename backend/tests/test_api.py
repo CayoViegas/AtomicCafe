@@ -20,7 +20,7 @@ def test_deve_identificar_mocha_com_canela(client, seed_db):
     assert data["produto"] == "Mocha com Canela"
     assert "Canela" in data["detalhes"]["adicionais"]
 
-def test_deve_identificar_cafe_personalizado(client, seed_db):
+def test_deve_identificar_cafe_personalizado_listando_bases(client, seed_db):
     response = client.post("/pedido/validar", json={
         "ingredientes": [1, 3]
     })
@@ -29,7 +29,8 @@ def test_deve_identificar_cafe_personalizado(client, seed_db):
 
     assert response.status_code == 200
     assert data["is_classico"] is False
-    assert data["produto"] == "Café Personalizado"
+    assert data["receita_base"] == "Espresso e Chocolate"
+    assert data["produto"] == "Espresso e Chocolate"
 
 def test_deve_rejeitar_ingredientes_inexistentes(client, seed_db):
     response = client.post("/pedido/validar", json={
