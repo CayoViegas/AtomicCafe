@@ -10,6 +10,19 @@ services:
       - 5432:5432
     volumes:
       - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend
+    container_name: atomic_cafe_back
+    ports:
+      - "5000:5000"
+    environment:
+      - DB_HOST=db
+    depends_on:
+      - db
+    volumes:
+      - ./backend:/app
+
   frontend:
     build: ./frontend
     container_name: atomic_cafe_front
@@ -21,7 +34,7 @@ services:
     environment:
       - CHOKIDAR_USEPOLLING=true
     depends_on:
-      - db
+      - backend
 
 volumes:
   postgres_data:
