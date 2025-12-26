@@ -109,3 +109,12 @@ Para detalhes técnicos sobre regras de negócio e estratégia de QA, consulte a
 * [Plano e Estratégia de Testes](./docs/plano_de_testes.md)
 
 ---
+
+## Próximos Passos
+
+Para evoluir o projeto e garantir ainda mais qualidade, os seguintes passos foram mapeados:
+
+* **Testes de Comportamento (BDD):** Implementar a execução automatizada das especificações Gherkin (`docs/especificacao_cafe.feature`) utilizando a ferramenta **Behave** no Python.
+* **Análise Estática de Código:** Configurar o **SonarQube** via Docker para monitorar a qualidade do código, cobertura de testes e code smells.
+* **CI/CD:** Configurar pipeline (GitHub Actions) para rodar os testes unitários e E2E a cada push.
+* **Autenticação:** Implementar login para diferenciar "Cliente" de "Admin" (que cadastra receitas).
