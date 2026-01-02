@@ -83,6 +83,25 @@ npx cypress run
 npx cypress open
 ```
 
+### QA / BDD (Testes de Comportamento)
+
+Utiliza **Behave** para validar as regras de negócio descritas em linguagem natural (Gherkin). Estes testes garantem que a API cumpre os requisitos funcionais.
+
+*Localização:* `qa-tests/`
+
+```bash
+cd qa-tests
+# Crie e ative um ambiente virtual (recomendado)
+python3 -m venv venv
+source venv/bin/activate
+
+# Instale as dependências
+pip install -r requirements.txt
+
+# Execute os cenários
+behave
+```
+
 ---
 
 ## Estrutura do Projeto
